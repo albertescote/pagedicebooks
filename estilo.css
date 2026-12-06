@@ -1,0 +1,47 @@
+/* Page Dice Books: el mismo papel envejecido, tinta sepia y rojo que el libro y las redes. */
+:root {
+  --papel: #ead8ae; --claro: #f4e8c9; --borde: #b48a50; --tinta: #2a1d12; --rojo: #9a2b1c; --suave: #5a4632;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: #d9bf8a; }
+body {
+  margin: 0; min-height: 100vh; color: var(--tinta); font: 19px/1.55 'IM Fell English', Georgia, serif;
+  background: radial-gradient(ellipse at 50% 30%, var(--claro) 0%, var(--papel) 60%, #d9bf8a 100%) fixed;
+}
+a { color: var(--rojo); }
+a:focus-visible { outline: 2px solid var(--rojo); outline-offset: 3px; }
+.hoja {
+  max-width: 760px; margin: 32px auto; padding: 40px 48px 32px; background: rgba(244, 232, 201, 0.75);
+  border: 5px double var(--tinta); border-radius: 10px; position: relative;
+}
+.hoja::after { content: ''; position: absolute; inset: 8px; border: 1.5px solid var(--borde); border-radius: 6px; pointer-events: none; }
+header.marca { text-align: center; }
+header.marca a { text-decoration: none; color: inherit; display: inline-flex; align-items: center; gap: 14px; }
+.logo { width: 64px; height: 64px; flex: 0 0 auto; }
+.nombre { font-family: 'IM Fell English SC', Georgia, serif; font-size: 34px; letter-spacing: 0.1em; color: var(--rojo); }
+h1 { font-family: 'Pirata One', Georgia, serif; font-weight: normal; color: var(--rojo); font-size: 54px; line-height: 1.05; margin: 26px 0 6px; text-align: center; }
+h2 { font-family: 'IM Fell English SC', Georgia, serif; font-weight: normal; font-size: 26px; letter-spacing: 0.06em; margin: 34px 0 8px; border-bottom: 1px solid var(--tinta); }
+h3 { font-size: 20px; margin: 22px 0 4px; }
+.lema { text-align: center; font-style: italic; font-size: 24px; margin: 0; }
+.lema.es { color: var(--suave); font-size: 20px; }
+.sep { text-align: center; color: var(--rojo); letter-spacing: 0.6em; margin: 22px 0; }
+.libro { text-align: center; }
+.libro .titulo { font-family: 'Pirata One', Georgia, serif; color: var(--rojo); font-size: 36px; }
+.pronto { display: inline-block; margin-top: 8px; border: 2px solid var(--tinta); border-radius: 999px; padding: 4px 18px; background: var(--claro);
+  font-family: 'IM Fell English SC', Georgia, serif; letter-spacing: 0.05em; }
+.redes { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px 26px; list-style: none; padding: 0; margin: 28px 0 0;
+  font-family: 'IM Fell English SC', Georgia, serif; font-size: 21px; letter-spacing: 0.04em; }
+footer { margin-top: 34px; padding-top: 12px; border-top: 1px solid var(--tinta); text-align: center; font-size: 15px; color: var(--suave); }
+footer a { margin: 0 8px; }
+.fecha { font-style: italic; color: var(--suave); text-align: center; margin: 0; }
+.idiomas { text-align: center; font-family: 'IM Fell English SC', Georgia, serif; }
+ul.lista { padding-left: 22px; }
+ul.lista li { margin: 4px 0; }
+@media (max-width: 600px) {
+  body { font-size: 17px; }
+  .hoja { margin: 16px; padding: 28px 22px 22px; }
+  .nombre { font-size: 26px; }
+  .logo { width: 50px; height: 50px; }
+  h1 { font-size: 42px; }
+  .libro .titulo { font-size: 30px; }
+}

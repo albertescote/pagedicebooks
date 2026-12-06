@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-6 -6 112 112" role="img" aria-label="Page Dice Books">
+  <path d="M13 0 L81 0 L100 19 L100 87 Q100 100 87 100 L13 100 Q0 100 0 87 L0 13 Q0 0 13 0 Z" fill="#f4e8c9" stroke="#2a1d12" stroke-width="6" stroke-linejoin="round"/>
+  <circle cx="27" cy="27" r="8.5" fill="#2a1d12"/><circle cx="73" cy="27" r="8.5" fill="#2a1d12"/>
+  <circle cx="27" cy="73" r="8.5" fill="#2a1d12"/><circle cx="73" cy="73" r="8.5" fill="#2a1d12"/>
+  <circle cx="50" cy="50" r="8.5" fill="#9a2b1c"/>
+  <path d="M81 0 L81 15 Q81 19 85 19 L100 19 Z" fill="#d9c08c" stroke="#2a1d12" stroke-width="4" stroke-linejoin="round"/>
+</svg>
