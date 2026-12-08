@@ -1,54 +1,143 @@
-/* Page Dice Books: el tema "noche" de las redes (marketing/plantillas/base.css): azul noche, hoja crema, rojo y oro.
-   Fraunces en titulares, DM Sans en el texto y Pirata One solo para el titulo del libro (la letra de la cubierta). */
+/* Page Dice Books: la web es la version larga de los posts de redes (marketing/plantillas/base.css).
+   Mismos temas (noche y papel), misma cabecera de marca, rotulos, titulares y pie con la llamada.
+   Tipografia: Fraunces (titulares), DM Sans (rotulos y texto) y Pirata One solo para el titulo del libro. */
 :root {
-  --fondo: #142632; --fg: #f6ecd2; --suave: rgba(246, 236, 210, 0.72); --oro: #e6b962; --rojo: #c8402b;
-  --linea: rgba(246, 236, 210, 0.22); --panel: rgba(246, 236, 210, 0.06);
+  --papel: #f1e7d0; --hoja: #fbf8f0; --tinta: #2a1d12; --rojo: #9a2b1c;
+  --noche: #142632; --crema: #f6ecd2; --oro: #e6b962;
+  /* tema noche (por defecto) */
+  --fg: var(--crema); --suave: rgba(246, 236, 210, 0.72); --acento: var(--oro); --linea: rgba(246, 236, 210, 0.22);
+  --sobre-acento: #14222c; --m: clamp(20px, 5vw, 64px);
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; background: #0b161e; }
+html { -webkit-text-size-adjust: 100%; background: #0b161e; scroll-behavior: smooth; }
 body {
-  margin: 0; min-height: 100vh; color: var(--fg); font: 400 18px/1.6 'DM Sans', system-ui, sans-serif;
-  background: radial-gradient(120% 75% at 28% 0%, #27465a 0%, var(--fondo) 52%, #0b161e 100%) fixed;
+  margin: 0; min-height: 100vh; position: relative; overflow-x: hidden;
+  color: var(--fg); font: 400 19px/1.55 'DM Sans', system-ui, sans-serif;
+  background: radial-gradient(120% 900px at 28% 0%, #27465a 0%, var(--noche) 52%, #0b161e 100%) no-repeat #0b161e;
 }
-a { color: var(--oro); text-underline-offset: 3px; }
+/* grano del papel y rumbos de carta nautica, muy tenues, como en los posts */
+body::before {
+  content: ''; position: absolute; inset: 0; opacity: 0.3; mix-blend-mode: soft-light; pointer-events: none; z-index: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.25 0 0 0 0 0.12 0 0 0 0.9 0'/></filter><rect width='300' height='300' filter='url(%23n)'/></svg>");
+}
+body::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: 0.07;
+  background: repeating-conic-gradient(from 0deg at 82% 420px, var(--crema) 0deg 0.12deg, transparent 0.12deg 11.25deg);
+}
+body > * { position: relative; z-index: 1; }
+.ancho { max-width: 1180px; margin: 0 auto; padding-left: var(--m); padding-right: var(--m); }
+a { color: var(--acento); text-underline-offset: 3px; }
 a:hover { color: var(--fg); }
-a:focus-visible { outline: 2px solid var(--oro); outline-offset: 3px; border-radius: 3px; }
-.hoja { max-width: 760px; margin: 0 auto; padding: 44px 32px 32px; }
-header.marca { text-align: center; }
-header.marca a { text-decoration: none; color: inherit; display: inline-flex; align-items: center; gap: 16px; }
-.logo { width: 72px; height: 72px; flex: 0 0 auto; }
-.nombre { font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 34px; letter-spacing: 0.01em; }
-h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 64px; line-height: 1.04; margin: 56px 0 14px; text-align: center; text-wrap: balance; }
-h2 { font-family: 'Fraunces', Georgia, serif; font-weight: 800; font-size: 28px; margin: 44px 0 10px; padding-bottom: 8px; border-bottom: 1px solid var(--linea); }
-h3 { font-size: 19px; font-weight: 700; color: var(--oro); margin: 26px 0 4px; }
-.lema { text-align: center; font-size: 23px; font-weight: 500; margin: 0; text-wrap: balance; }
-.lema.oro { color: var(--oro); margin-top: 6px; }
-.lema.es { color: var(--suave); font-size: 18px; font-weight: 400; margin-top: 14px; }
-.libro { text-align: center; margin: 52px 0 0; padding: 30px 28px 32px; background: var(--panel); border: 1px solid var(--linea); border-radius: 18px; }
-.libro .rotulo { font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--oro); }
-.libro .titulo { font-family: 'Pirata One', Georgia, serif; font-size: 48px; line-height: 1.1; margin-top: 6px; }
-.libro .titulo-es { color: var(--suave); font-style: italic; }
-.libro p { margin: 14px auto 0; max-width: 34em; }
-.libro p .es { display: block; color: var(--suave); font-size: 16px; margin-top: 4px; }
-.pronto { display: inline-block; margin-top: 20px; border-radius: 999px; padding: 7px 22px; background: var(--rojo); color: #fff;
-  font-size: 14px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-.redes { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; list-style: none; padding: 0; margin: 36px 0 0; }
-.redes a { display: block; padding: 8px 20px; border: 1px solid var(--linea); border-radius: 999px; text-decoration: none; color: var(--fg); font-weight: 500; }
-.redes a:hover { border-color: var(--oro); color: var(--oro); }
-footer { margin-top: 52px; padding-top: 16px; border-top: 1px solid var(--linea); text-align: center; font-size: 15px; color: var(--suave); }
-footer a { margin: 0 8px; }
-.fecha { color: var(--suave); text-align: center; margin: 0; }
-.idiomas { text-align: center; font-weight: 500; }
-ul.lista { padding-left: 22px; }
-ul.lista li { margin: 4px 0; }
-ul.lista li::marker { color: var(--oro); }
-@media (max-width: 600px) {
-  body { font-size: 17px; }
-  .hoja { padding: 28px 20px 24px; }
-  .nombre { font-size: 25px; }
-  .logo { width: 54px; height: 54px; }
-  h1 { font-size: 44px; margin-top: 40px; }
-  .lema { font-size: 20px; }
-  .libro { padding: 24px 18px 26px; margin-top: 40px; }
-  .libro .titulo { font-size: 40px; }
+a:focus-visible { outline: 2px solid var(--acento); outline-offset: 4px; border-radius: 4px; }
+img { max-width: 100%; height: auto; display: block; }
+
+/* ---- cabecera de marca ---- */
+.marca { display: flex; align-items: center; gap: 14px; padding-top: 28px; padding-bottom: 28px; }
+.marca a { display: inline-flex; align-items: center; gap: 14px; color: inherit; text-decoration: none; }
+.marca .logo { width: 50px; height: 50px; flex: 0 0 auto; }
+.marca b { font-weight: 700; font-size: 18px; letter-spacing: 0.2em; text-transform: uppercase; white-space: nowrap; }
+.marca .dcha { margin-left: auto; font-size: 16px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--suave); text-align: right; }
+
+/* ---- texto ---- */
+.kicker { font-weight: 700; font-size: 17px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--acento); margin: 0; }
+h1, h2 {
+  font-family: 'Fraunces', Georgia, serif; font-weight: 900; line-height: 0.98; letter-spacing: -0.02em; margin: 14px 0 0;
+  text-wrap: balance; font-variation-settings: 'opsz' 144, 'SOFT' 0, 'WONK' 0;
 }
+h1 { font-size: clamp(52px, 8.4vw, 112px); }
+h2 { font-size: clamp(40px, 5.6vw, 72px); }
+h1 b, h2 b { font-style: italic; font-weight: 900; color: var(--acento); }
+h2.libro { font-family: 'Pirata One', Georgia, serif; font-weight: normal; letter-spacing: 0; color: var(--acento); font-size: clamp(56px, 7.4vw, 96px); line-height: 0.95; }
+.sub { font-size: clamp(20px, 2.3vw, 27px); line-height: 1.3; color: var(--suave); margin: 20px 0 0; max-width: 26em; text-wrap: pretty; }
+.sub b { color: var(--fg); font-weight: 700; }
+.cta {
+  display: inline-block; font-weight: 700; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap;
+  padding: 13px 26px; border-radius: 999px; background: var(--acento); color: var(--sobre-acento); text-decoration: none;
+}
+a.cta:hover { background: var(--fg); color: var(--sobre-acento); }
+.acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 30px; }
+.acciones .mas { font-weight: 500; }
+
+/* ---- portada: titular + el abanico de paginas con la lupa ---- */
+.portada { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; gap: 24px; padding-top: 36px; padding-bottom: 72px; }
+.portada .visual img { width: 100%; max-width: 560px; margin: 0 auto; }
+
+/* ---- como funciona: tres datos grandes ---- */
+.como { padding-top: 56px; padding-bottom: 88px; }
+.pasos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin: 44px 0 0; padding: 0; list-style: none; }
+.pasos li { border-top: 2px solid var(--linea); padding-top: 22px; }
+.pasos .n { font-weight: 700; font-size: 84px; line-height: 0.8; letter-spacing: -0.05em; color: var(--acento); font-variant-numeric: tabular-nums; }
+.pasos .d { font-size: 17px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-top: 18px; }
+.pasos p { margin: 8px 0 0; color: var(--suave); }
+
+/* ---- el libro: banda en tema papel ---- */
+.papel {
+  --fg: var(--tinta); --suave: rgba(42, 29, 18, 0.7); --acento: var(--rojo); --linea: rgba(42, 29, 18, 0.22); --sobre-acento: #fbf6e6;
+  color: var(--fg); background: radial-gradient(ellipse at 50% 38%, #fbf3dc 0%, var(--papel) 58%, #e2cfa2 100%);
+}
+.libro-sec { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); align-items: center; gap: 40px; padding-top: 72px; padding-bottom: 72px; }
+.libro-sec .visual img { width: 100%; max-width: 400px; margin: 0 auto; }
+.lista { display: flex; flex-direction: column; gap: 12px; margin: 26px 0 0; padding: 0; list-style: none; font-size: clamp(19px, 2vw, 23px); line-height: 1.25; }
+.lista li { display: flex; align-items: baseline; gap: 14px; }
+.lista li::before { content: ''; flex: 0 0 11px; height: 11px; border-radius: 50%; background: var(--acento); transform: translateY(-1px); }
+.nota { font-size: 16px; color: var(--suave); }
+
+/* ---- redes ---- */
+.sigue { padding-top: 88px; padding-bottom: 72px; text-align: center; }
+.sigue .sub { margin-left: auto; margin-right: auto; }
+.redes { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; list-style: none; padding: 0; margin: 36px 0 0; }
+.redes a {
+  display: flex; flex-direction: column; align-items: flex-start; min-width: 190px; padding: 14px 22px; text-align: left; text-decoration: none;
+  border: 2px solid var(--linea); border-radius: 18px; color: var(--fg);
+}
+.redes a b { font-weight: 700; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase; }
+.redes a span { color: var(--suave); font-size: 16px; }
+.redes a:hover { border-color: var(--acento); }
+.redes a:hover b { color: var(--acento); }
+
+/* ---- pie: el libro y la llamada, como en los posts ---- */
+.base { display: flex; align-items: center; gap: 24px; padding-top: 22px; padding-bottom: 22px; border-top: 2px solid var(--linea); }
+.base .tit { font-family: 'Pirata One', Georgia, serif; font-size: 40px; line-height: 1; color: var(--acento); }
+.base .que { font-size: 17px; color: var(--suave); margin-top: 4px; letter-spacing: 0.02em; }
+.base .cta { margin-left: auto; }
+.pie { padding-top: 8px; padding-bottom: 36px; font-size: 15px; color: var(--suave); display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.pie a { color: var(--suave); }
+.pie a:hover { color: var(--fg); }
+.pie span { margin-left: auto; }
+
+/* ---- pagina de texto (politica de privacidad) ---- */
+.doc { max-width: 760px; padding-top: 36px; padding-bottom: 72px; }
+.doc h1 { font-size: clamp(46px, 7vw, 84px); }
+.doc .fecha { color: var(--suave); margin: 18px 0 0; }
+.doc h2 { font-family: 'DM Sans', system-ui, sans-serif; font-weight: 700; font-size: 16px; line-height: 1.3; letter-spacing: 0.16em; text-transform: uppercase;
+  color: var(--acento); margin: 44px 0 8px; padding-top: 22px; border-top: 2px solid var(--linea); font-variation-settings: normal; }
+.doc p { margin: 8px 0 0; }
+.doc ul { margin: 8px 0 0; padding-left: 22px; }
+.doc li { margin: 6px 0; }
+.doc li::marker { color: var(--acento); }
+
+@media (max-width: 820px) {
+  .marca .dcha { display: none; }
+  .portada, .libro-sec { grid-template-columns: minmax(0, 1fr); }
+  .portada { padding-top: 20px; padding-bottom: 48px; gap: 36px; }
+  .portada .visual img { max-width: 440px; }
+  .como { padding-top: 32px; padding-bottom: 60px; }
+  .pasos { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 32px; }
+  .pasos li { display: grid; grid-template-columns: 62px 1fr; column-gap: 14px; }
+  .pasos .n { font-size: 68px; grid-row: 1 / 3; }
+  .pasos .d { margin-top: 0; }
+  .libro-sec { padding-top: 52px; padding-bottom: 56px; gap: 28px; }
+  .libro-sec .visual img { max-width: 300px; }
+  .sigue { padding-top: 60px; padding-bottom: 52px; text-align: left; }
+  .sigue .sub { margin-left: 0; }
+  .redes { justify-content: flex-start; }
+  .redes li { flex: 1 1 100%; }
+  .base { flex-wrap: wrap; }
+  .base .cta { margin-left: 0; }
+  .pie span { margin-left: 0; flex-basis: 100%; }
+}
+@media (max-width: 420px) {
+  .marca b { font-size: 15px; letter-spacing: 0.16em; }
+  .marca .logo { width: 42px; height: 42px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

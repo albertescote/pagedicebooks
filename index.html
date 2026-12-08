@@ -3,47 +3,99 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page Dice Books</title>
-<meta name="description" content="Solo gamebooks where the book is your dice. No dice, no cards, just a pencil. Libros-juego para un jugador: el libro es el dado.">
+<title>Page Dice Books · Solo gamebooks where the book is the dice</title>
+<meta name="description" content="Solo gamebooks where the book is your dice. Flip the pages with your thumb, stop, and the corner shows your roll. No dice, no cards, just a pencil.">
 <meta name="p:domain_verify" content="68cd79670978020af0a0ef13f70ec380"/>
 <meta name="theme-color" content="#142632">
-<link rel="icon" href="logo.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Page Dice Books">
+<meta property="og:description" content="Solo gamebooks where the book is the dice. Grab a pencil and set sail.">
+<meta property="og:url" content="https://albertescote.github.io/pagedicebooks/">
+<meta property="og:image" content="https://albertescote.github.io/pagedicebooks/img/banner.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,800&family=Pirata+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,600..900,0,0;1,9..144,600..900,0,0&family=Pirata+One&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<main class="hoja">
-  <header class="marca">
-    <a href="./"><img class="logo" src="logo.svg" alt=""><span class="nombre">Page Dice Books</span></a>
-  </header>
+<header class="marca ancho">
+  <a href="./"><img class="logo" src="logo.svg" alt="" width="50" height="50"><b>Page Dice Books</b></a>
+  <span class="dcha">The book is your dice</span>
+</header>
 
-  <h1>The book is your dice.</h1>
-  <p class="lema">Solo gamebooks. No dice. No cards. Just a pencil.</p>
-  <p class="lema oro">Grab a pencil and set sail.</p>
-  <p class="lema es" lang="es">Libros-juego para un jugador. Sin dados ni cartas: solo un lápiz.</p>
-
-  <section class="libro" aria-label="First book">
-    <div class="rotulo">First book</div>
-    <div class="titulo">The Archipelago</div>
-    <div class="titulo-es" lang="es">El Archipiélago</div>
-    <p>Build villages, sail between islands and beat the roll limit across 17 scenarios.
-      <span class="es" lang="es">Funda aldeas, navega entre islas y vence al límite de tiradas en 17 escenarios.</span></p>
-    <span class="pronto">Coming soon · Muy pronto</span>
+<main>
+  <section class="portada ancho">
+    <div class="texto">
+      <p class="kicker">Solo gamebooks</p>
+      <h1>The book <b>is</b> your dice.</h1>
+      <p class="sub">Flip the pages with your thumb. Stop. <b>That corner is your roll.</b></p>
+      <div class="acciones">
+        <span class="cta">Coming soon</span>
+        <a class="mas" href="#follow">Follow for the launch</a>
+      </div>
+    </div>
+    <div class="visual">
+      <img src="img/pages.webp" width="1040" height="1120" alt="Pages of the book fanned out; a magnifier shows the two dice printed in the bottom corner of the top page.">
+    </div>
   </section>
 
-  <ul class="redes">
-    <li><a href="https://www.instagram.com/pagedicebooks/">Instagram</a></li>
-    <li><a href="https://www.pinterest.com/pagedicebooks/">Pinterest</a></li>
-    <li><a href="https://www.youtube.com/@pagedicebooks">YouTube</a></li>
-    <li><a href="mailto:pagedicebooks@gmail.com">Email</a></li>
-  </ul>
+  <section class="como ancho" aria-labelledby="how">
+    <p class="kicker">How it works</p>
+    <h2 id="how">No dice. No cards. <b>Just a pencil.</b></h2>
+    <ol class="pasos">
+      <li><div class="n">1</div><div class="d">Flip</div><p>Riffle the pages with your thumb, without looking.</p></li>
+      <li><div class="n">2</div><div class="d">Stop</div><p>Two dice are printed in the corner of every page. Where you stop is your roll.</p></li>
+      <li><div class="n">3</div><div class="d">Play</div><p>Write right in the book. All you need is a pencil and an eraser.</p></li>
+    </ol>
+  </section>
 
-  <footer>
-    <a href="privacy.html">Privacy · Privacidad</a>
-    <span>© 2026 Page Dice Books</span>
-  </footer>
+  <div class="papel">
+    <section class="libro-sec ancho" aria-labelledby="book">
+      <div class="visual">
+        <img src="img/book.webp" width="680" height="920" loading="lazy" alt="Cover of The Archipelago: a sailing ship approaching a tropical island.">
+      </div>
+      <div class="texto">
+        <p class="kicker">First book</p>
+        <h2 class="libro" id="book">The Archipelago</h2>
+        <p class="sub">A solo strategy gamebook. <b>Build villages, sail between islands and beat the roll limit.</b></p>
+        <ul class="lista">
+          <li>17 scenarios, from Easy to Hard</li>
+          <li>Five resources: wood, stone, fish, cloth and gold</li>
+          <li>Plays anywhere: no pieces to lose</li>
+        </ul>
+        <div class="acciones">
+          <span class="cta">Coming soon</span>
+          <span class="nota">Also available in Spanish</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <section class="sigue ancho" id="follow" aria-labelledby="follow-h">
+    <p class="kicker">Grab a pencil and set sail</p>
+    <h2 id="follow-h">Follow for <b>the launch.</b></h2>
+    <p class="sub">Rolls, scenarios and a first look inside the book.</p>
+    <ul class="redes">
+      <li><a href="https://www.instagram.com/pagedicebooks/"><b>Instagram</b><span>@pagedicebooks</span></a></li>
+      <li><a href="https://www.tiktok.com/@pagedicebooks"><b>TikTok</b><span>@pagedicebooks</span></a></li>
+      <li><a href="https://www.youtube.com/@pagedicebooks"><b>YouTube</b><span>@pagedicebooks</span></a></li>
+      <li><a href="https://www.pinterest.com/pagedicebooks/"><b>Pinterest</b><span>@pagedicebooks</span></a></li>
+      <li><a href="mailto:pagedicebooks@gmail.com"><b>Email</b><span>pagedicebooks@gmail.com</span></a></li>
+    </ul>
+  </section>
 </main>
+
+<footer class="ancho">
+  <div class="base">
+    <div><div class="tit">The Archipelago</div><div class="que">A solo strategy gamebook</div></div>
+    <span class="cta">Coming soon</span>
+  </div>
+  <div class="pie">
+    <a href="privacy.html">Privacy Policy</a>
+    <span>© 2026 Page Dice Books</span>
+  </div>
+</footer>
 </body>
 </html>
