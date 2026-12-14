@@ -41,7 +41,21 @@ function destino() {
   if (!ASIN.en || tienda === "es") return "https://www.amazon.es/dp/" + ASIN.es;
   return "https://www.amazon." + tienda + "/dp/" + ASIN.es;
 }
-location.replace(destino());
+// Cuenta la visita en GoatCounter (sin cookies) antes de saltar a Amazon. Con ?ref=ig, ?ref=pinterest...
+// en el enlace, GoatCounter apunta de qué red viene el clic. sendBeacon sigue enviándose aunque la página cambie.
+var CONTADOR = "https://pagedicebooks.goatcounter.com/count";
+function contar() {
+  var datos = "p=" + encodeURIComponent("/buy/") + "&t=" + encodeURIComponent(document.title) +
+    "&r=" + encodeURIComponent(document.referrer) + "&q=" + encodeURIComponent(location.search) +
+    "&s=" + screen.width + "," + screen.height + "," + (window.devicePixelRatio || 1) + "&rnd=" + Math.random();
+  try {
+    if (navigator.sendBeacon && navigator.sendBeacon(CONTADOR + "?" + datos)) return 0;
+    new Image().src = CONTADOR + "?" + datos;
+  } catch (e) {}
+  return 300; // sin sendBeacon, da un momento a la imagen antes de irse
+}
+var espera = contar();
+setTimeout(function () { location.replace(destino()); }, espera);
 </script>
 <noscript><meta http-equiv="refresh" content="0; url=https://www.amazon.com/dp/B0HVQC4ZVR"></noscript>
 </head>
